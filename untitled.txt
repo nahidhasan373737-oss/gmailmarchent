@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মিনি আর্নিং বট</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .task-btn {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>মিনি আর্নিং বট</h1>
+
+        <div id="user-section">
+            <h2>আপনার আর্নিং</h2>
+            <p>টাস্ক আর্নিং: <span id="earning">0</span> টাকা</p>
+            <p>মোট উইথড্র: <span id="withdraw">0</span> টাকা</p>
+
+            <button class="task-btn" onclick="completeTask()">টাস্ক কমপ্লিশ করুন (+10 টাকা)</button>
+        </div>
+
+        <div id="withdraw-section">
+            <h2>বিকাশ/নগদ উইথড্র</h2>
+            <input type="text" id="paymentNumber" placeholder="আপনার বিকাশ/নগদ নাম্বার">
+            <button onclick="withdrawMoney()">উইথড্র</button>
+        </div>
+    </div>
+
+    <script>
+        let earning = 0;
+        let withdraw = 0;
+
+        function completeTask() {
+            earning += 10; // প্রতিটি টাস্ক 10 টাকা আর্ন
+            document.getElementById("earning").innerText = earning;
+            alert("টাস্ক কমপ্লিশ হয়েছে! +10 টাকা আর্ন হয়েছে।");
+        }
+
+        function withdrawMoney() {
+            const number = document.getElementById("paymentNumber").value;
+            if(number === "") {
+                alert("বিকাশ/নগদ নাম্বার লিখুন।");
+                return;
+            }
+
+            if(earning < 50) { // ন্যূনতম উইথড্র 50 টাকা
+                alert("ন্যূনতম 50 টাকা আর্ন করতে হবে উইথড্রের জন্য।");
+                return;
+            }
+
+            withdraw += earning;
+            alert(`${earning} টাকা ${number} নাম্বারে ট্রান্সফার হয়েছে (ডেমো)।`);
+            earning = 0;
+            document.getElementById("earning").innerText = earning;
+            document.getElementById("withdraw").innerText = withdraw;
+        }
+    </script>
+</body>
+</html>
